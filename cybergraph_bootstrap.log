@@ -1,0 +1,69 @@
+2026-05-04 02:11:22,912  INFO      graph.client — Graphiti: connecting to FalkorDB at r-6jissuruar.instance-tb53memds.hc-7up0crkyn.ap-south-1.aws.f2e0a955bb84.cloud:55351
+2026-05-04 02:11:22,918  INFO      graph.client — Graphiti: using OpenAI embedder (qwen3-embedding:4b)
+2026-05-04 02:11:22,924  INFO      graph.client — Graphiti: using OpenAI reranker (dengcao/Qwen3-Reranker-0.6B:Q8_0)
+2026-05-04 02:11:23,187  INFO      graph.client — Graphiti: using FalkorDriver with database 'cybergraph'
+2026-05-04 02:11:23,379  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,382  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,403  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,407  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,428  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,430  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,452  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,452  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,476  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,477  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,498  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,501  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,522  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,525  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,547  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,549  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,570  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,571  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:23,592  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'content' is already indexed
+2026-05-04 02:11:23,595  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'content' is already indexed
+2026-05-04 02:11:23,616  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,617  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,638  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,640  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,662  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,664  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:23,665  INFO      graph.client — Graphiti: connected and indices built
+2026-05-04 02:11:23,680  INFO      bootstrap — CrowdSec: 0 already ingested, resuming
+2026-05-04 02:11:24,699  INFO      ingestors.crowdsec — CrowdSec: streaming alerts from last 90 days (90 chunks of 24h)
+2026-05-04 02:11:39,523  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,546  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node 44a85fdf-dbb2-4a45-9243-6f20c33de01f not found.
+2026-05-04 02:11:39,547  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,570  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,592  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,616  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,640  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,647  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node 6593e80c-16a7-49b8-8f84-ed9d478f529e not found.
+2026-05-04 02:11:39,651  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node a9e23aac-90f6-4f3b-a1fb-e4ade4e10a78 not found.
+2026-05-04 02:11:39,663  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,687  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,719  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'uuid' is already indexed
+2026-05-04 02:11:39,748  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'content' is already indexed
+2026-05-04 02:11:39,771  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:39,795  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:39,818  INFO      graphiti_core.driver.falkordb_driver — Index already exists: Attribute 'name' is already indexed
+2026-05-04 02:11:42,599  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node 24d25a08-d073-4f3b-8ad9-0e1b03049a5e not found.
+2026-05-04 02:11:42,694  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node 0d2aff03-6f93-4d08-8d75-0882d3fac41d not found.
+2026-05-04 02:11:42,696  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node a8dd797b-3423-4a47-baf2-5076bfadb6ec not found.
+2026-05-04 02:11:46,677  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node 3ef42326-0229-4cb5-a00d-718743098a25 not found.
+2026-05-04 02:11:46,742  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node dd04cf6f-ad51-4444-9f68-8215b081aa1a not found.
+2026-05-04 02:11:46,743  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node e4dabf8b-094c-494f-9a54-b99d790df9bf not found.
+2026-05-04 02:11:54,726  ERROR     bootstrap — Worker 0: failed to ingest crowdsec:36605: node e25d0b15-128c-49bc-b666-51f82a6327af not found
+2026-05-04 02:11:54,774  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node c03cf64f-fbc9-4a76-bf60-78b00d69178b not found.
+2026-05-04 02:11:54,786  ERROR     bootstrap — Worker 1: failed to ingest crowdsec:36604: node 6853b2b0-e552-4a60-bff2-f75308a1443e not found
+2026-05-04 02:11:54,789  ERROR     bootstrap — Worker 2: failed to ingest crowdsec:36603: node 81592376-829e-424d-ba5a-4f8c458d4e9e not found
+2026-05-04 02:11:54,833  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node d1d7dceb-5a77-45fc-9dce-41755375fe29 not found.
+2026-05-04 02:11:54,837  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 3 seconds as it raised NodeNotFoundError: node 751cd107-e673-45b6-917a-e3bb4d52fc46 not found.
+2026-05-04 02:11:57,823  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node 200f3fb2-1e8d-4937-a556-e4787ff82441 not found.
+2026-05-04 02:11:57,883  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node 3258b36f-f11b-4c62-9008-62fc7e701d29 not found.
+2026-05-04 02:11:57,884  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 4 seconds as it raised NodeNotFoundError: node e729d9db-c596-419f-abae-1484769bc63a not found.
+2026-05-04 02:12:01,877  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node b4591875-9f8d-4c63-afd8-55a45d7fda9b not found.
+2026-05-04 02:12:01,931  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node 47b287aa-64a0-4a96-a1a6-f8ccaec7aee3 not found.
+2026-05-04 02:12:01,931  WARNING   graph.client — Retrying graph.client.GraphClient.add_episode in 8 seconds as it raised NodeNotFoundError: node 7bbd1cdc-a139-4888-8efd-c25500ecb14c not found.
+2026-05-04 02:12:06,914  INFO      bootstrap — CrowdSec producer finished
+2026-05-04 02:12:06,915  INFO      bootstrap — Bootstrap interrupted — partial progress saved to checkpoint

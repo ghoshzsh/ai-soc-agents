@@ -1,0 +1,187 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  splunk_queries.yaml — Threat hunting queries for your Proxmox homelab
+#
+#  Each query produces grouped-by-IP result rows. The ingestor will build a
+#  Graphiti episode for every IP row returned, with full context included.
+#
+#  Fields expected in every query result:
+#    src_ip (required) — the attacker IP
+#    count  (required) — number of events
+#    + any extra fields you want included in the episode text
+# ══════════════════════════════════════════════════════════════════════════════
+
+queries:
+
+  # ── Nginx ─────────────────────────────────────────────────────────────────
+  - name: nginx_403_flood
+    description: "IPs generating excessive 403 Forbidden errors on the Nginx reverse proxy"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=nginx sourcetype=access_combined status=403
+      | stats count as count,
+              dc(uri_path) as unique_paths,
+              values(uri_path) as paths,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by clientip
+      | rename clientip as src_ip
+      | where count > 10
+      | sort -count
+    min_count: 10
+
+  - name: nginx_404_scanning
+    description: "IPs performing directory/path scanning (404 pattern with many unique paths)"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=nginx sourcetype=access_combined status=404
+      | stats count as count,
+              dc(uri_path) as unique_paths,
+              values(uri_path) as paths,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by clientip
+      | rename clientip as src_ip
+      | where count > 15 AND unique_paths > 5
+      | sort -count
+    min_count: 15
+
+  - name: nginx_5xx_errors
+    description: "IPs triggering upstream/server errors - may indicate exploit attempts"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=nginx sourcetype=access_combined status>=500
+      | stats count as count,
+              values(status) as statuses,
+              values(uri_path) as paths,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by clientip
+      | rename clientip as src_ip
+      | where count > 5
+      | sort -count
+    min_count: 5
+
+  # ── SSH / System Auth ─────────────────────────────────────────────────────
+  - name: ssh_brute_force
+    description: "SSH brute force — failed password attempts from linux_secure logs"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=syslog sourcetype=linux_secure "Failed password"
+      | rex "from (?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}) port"
+      | rex "for (?:invalid user )?(?<username>\S+) from"
+      | stats count as count,
+              dc(username) as unique_users,
+              values(username) as tried_users,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by src_ip
+      | where count > 5
+      | sort -count
+    min_count: 5
+
+  - name: ssh_invalid_user
+    description: "SSH attempts with completely unknown usernames - likely automated scan"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=syslog sourcetype=linux_secure "Invalid user"
+      | rex "Invalid user (?<username>\S+) from (?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | stats count as count,
+              dc(username) as unique_users,
+              values(username) as tried_users,
+              min(_time) as first_seen
+              by src_ip
+      | where count > 3
+      | sort -count
+    min_count: 3
+
+  # ── Vaultwarden (password manager) ───────────────────────────────────────
+  - name: vaultwarden_auth_fails
+    description: "Failed login attempts to Vaultwarden password manager"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=vaultwarden ("Failed login" OR "Username or password is incorrect")
+      | rex "ip=(?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | rex "username=(?<username>\S+)"
+      | stats count as count,
+              values(username) as tried_users,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by src_ip
+      | where count > 2
+      | sort -count
+    min_count: 2
+
+  # ── Nextcloud ────────────────────────────────────────────────────────────
+  - name: nextcloud_auth_fails
+    description: "Failed authentication attempts to Nextcloud"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=nextcloud ("Login failed" OR "Bruteforce" OR "Invalid credentials")
+      | rex "\"remoteAddr\":\"(?<src_ip>[^\"]+)\""
+      | rex "\"user\":\"(?<username>[^\"]+)\""
+      | stats count as count,
+              values(username) as tried_users,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by src_ip
+      | where count > 3
+      | sort -count
+    min_count: 3
+
+  # ── Guacamole (remote desktop gateway) ───────────────────────────────────
+  - name: guacamole_auth_fails
+    description: "Failed authentication to Apache Guacamole remote desktop gateway"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=guacamole "Authentication attempt unsuccessful"
+      | rex "from (?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | stats count as count,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by src_ip
+      | where count > 3
+      | sort -count
+    min_count: 3
+
+  # ── Home Assistant ────────────────────────────────────────────────────────
+  - name: homeassistant_auth_fails
+    description: "Failed login attempts to Home Assistant"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=homeassistant ("Login attempt" OR "invalid auth" OR "failed login")
+      | rex "(?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | stats count as count,
+              min(_time) as first_seen,
+              max(_time) as last_seen
+              by src_ip
+      | where count > 3
+      | sort -count
+    min_count: 3
+
+  # ── Paperless-ngx ────────────────────────────────────────────────────────
+  - name: paperless_auth_fails
+    description: "Failed authentication to Paperless-ngx document management"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=paperless ("authentication failed" OR "Invalid credentials" OR "Login failed")
+      | rex "(?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | stats count as count,
+              min(_time) as first_seen
+              by src_ip
+      | where count > 2
+      | sort -count
+    min_count: 2
+
+  # ── n8n ─────────────────────────────────────────────────────────────────
+  - name: n8n_auth_fails
+    description: "Failed authentication to n8n workflow automation"
+    earliest: "-{lookback_days}d@d"
+    search: |
+      search index=n8n ("401" OR "Unauthorized" OR "authentication failed")
+      | rex "(?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+      | stats count as count,
+              min(_time) as first_seen
+              by src_ip
+      | where count > 2
+      | sort -count
+    min_count: 2
